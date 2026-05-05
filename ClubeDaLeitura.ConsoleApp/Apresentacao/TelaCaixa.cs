@@ -38,11 +38,7 @@ public class TelaCaixa
 
         repositorioCaixa.Cadastrar(novaCaixa);
 
-        Console.WriteLine("---------------------------------");
-        Console.WriteLine($"O registro \"{novaCaixa.Id}\" foi cadastrado com sucesso!");
-        Console.WriteLine("---------------------------------");
-        Console.WriteLine("Pressione ENTER para continuar...");
-        Console.ReadLine();
+        ExibirMensagem($"O registro \"{novaCaixa.Id}\" foi cadastrado com sucesso!");
     }
 
     public void Editar()
@@ -72,19 +68,11 @@ public class TelaCaixa
 
         if (!conseguiuEditar)
         {
-            Console.WriteLine("---------------------------------");
-            Console.WriteLine("Não foi possível encontrar o registro requisitado.");
-            Console.WriteLine("---------------------------------");
-            Console.WriteLine("Pressione ENTER para continuar...");
-            Console.ReadLine();
+            ExibirMensagem("Não foi possível encontrar o registro requisitado.");
             return;
         }
 
-        Console.WriteLine("---------------------------------");
-        Console.WriteLine($"O registro \"{idSelecionado}\" foi editado com sucesso.");
-        Console.WriteLine("---------------------------------");
-        Console.WriteLine("Pressione ENTER para continuar...");
-        Console.ReadLine();
+        ExibirMensagem($"O registro \"{idSelecionado}\" foi editado com sucesso.");
     }
 
     public void Excluir()
@@ -110,19 +98,12 @@ public class TelaCaixa
 
         if (!conseguiuExcluir)
         {
-            Console.WriteLine("---------------------------------");
-            Console.WriteLine("Não foi possível encontrar o registro requisitado.");
-            Console.WriteLine("---------------------------------");
-            Console.WriteLine("Pressione ENTER para continuar...");
-            Console.ReadLine();
+            ExibirMensagem("Não foi possível encontrar o registro requisitado.");
             return;
         }
 
-        Console.WriteLine("---------------------------------");
-        Console.WriteLine($"O registro \"{idSelecionado}\" foi excluído com sucesso.");
-        Console.WriteLine("---------------------------------");
-        Console.WriteLine("Pressione ENTER para continuar...");
-        Console.ReadLine();
+
+        ExibirMensagem($"O registro \"{idSelecionado}\" foi excluído com sucesso.");
     }
 
     public void VisualizarTodos(bool deveExibirCabecalho)
@@ -156,16 +137,6 @@ public class TelaCaixa
             Console.WriteLine("Pressione ENTER para continuar...");
             Console.ReadLine();
         }
-    }
-
-    public void ExibirCabecalho(string titulo)
-    {
-        Console.Clear();
-        Console.WriteLine("---------------------------------");
-        Console.WriteLine("Gestão de Caixas");
-        Console.WriteLine("---------------------------------");
-        Console.WriteLine(titulo);
-        Console.WriteLine("---------------------------------");
     }
 
     private Caixa ObterDadosCadastrais()
@@ -208,5 +179,24 @@ public class TelaCaixa
         Caixa novaCaixa = new Caixa(etiqueta, cor, diasDeEmprestimo);
 
         return novaCaixa;
+    }
+
+    public void ExibirCabecalho(string titulo)
+    {
+        Console.Clear();
+        Console.WriteLine("---------------------------------");
+        Console.WriteLine("Gestão de Caixas");
+        Console.WriteLine("---------------------------------");
+        Console.WriteLine(titulo);
+        Console.WriteLine("---------------------------------");
+    }
+
+    private static void ExibirMensagem(string mensagem)
+    {
+        Console.WriteLine("---------------------------------");
+        Console.WriteLine(mensagem);
+        Console.WriteLine("---------------------------------");
+        Console.WriteLine("Pressione ENTER para continuar...");
+        Console.ReadLine();
     }
 }
